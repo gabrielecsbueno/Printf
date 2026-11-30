@@ -1,10 +1,52 @@
-# ft_printf
+<div align="center">
 
-Una reimplementación de la función `printf` de la biblioteca estándar de C, desarrollada como parte del currículo de **42 Barcelona**.
+# 📝 ft_printf
+
+### Una reimplementación de la función `printf` de la biblioteca estándar de C, desarrollada como parte del currículo de **42 Barcelona**
+
+<br>
+
+<img src="https://skillicons.dev/icons?i=c" height="48" alt="C">
+
+![Conversiones](https://img.shields.io/badge/conversiones-9-brightgreen?style=flat-square)
+![Funciones](https://img.shields.io/badge/funciones-6-blue?style=flat-square)
+![Flags](https://img.shields.io/badge/gcc-Wall_Wextra_Werror-A42E2B?style=flat-square)
+![Plataforma](https://img.shields.io/badge/plataforma-Linux_%C2%B7_macOS-lightgrey?style=flat-square&logo=linux&logoColor=white)
+
+
+**Español** · [English](README.md) · [Português](README.pt.md)
+
+</div>
 
 ---
 
-## Conversiones Soportadas
+## 📌 Descripción
+
+Una reimplementación de la función `printf` de la biblioteca estándar de C, desarrollada como parte del currículo de **42 Barcelona**.
+
+**Lenguaje:** C
+
+---
+
+## 🏗️ Estructura del proyecto
+
+```bash
+Printf/
+│
+├── includes.h        # Prototipos de las funciones e includes
+├── ft_printf.c       # ft_printf — parser de la cadena de formato
+├── ft_print.c        # ft_putchar · ft_putstr · ft_putnbr · ft_putunsigned · ft_puthexa
+├── main.c            # Pruebas comparando con el printf original
+├── Makefile          # all · clean · fclean · re  →  libftprintf.a
+│
+├── README.md         # English
+├── README.es.md      # Español
+└── README.pt.md      # Português
+```
+
+---
+
+## 🔤 Conversiones Soportadas
 
 | Especificador | Descripción |
 |---------------|-------------|
@@ -20,11 +62,11 @@ Una reimplementación de la función `printf` de la biblioteca estándar de C, d
 
 ---
 
-## Funciones
+## 📋 Funciones
 
-### `ft_printf`
+### 🎯 `ft_printf`
 
-Función principal. Recorre la cadena de formato y delega cada especificador de conversión al manejador correspondiente. Devuelve `-1` si la cadena de formato es `NULL` o si se encuentra un especificador inválido.
+*Función principal. Recorre la cadena de formato y delega cada especificador de conversión al manejador correspondiente. Devuelve `-1` si la cadena de formato es `NULL` o si se encuentra un especificador inválido.*
 
 ```c
 int ft_printf(const char *format, ...);
@@ -37,9 +79,9 @@ int ft_printf(const char *format, ...);
 
 ---
 
-### `ft_putchar`
+### 🔡 `ft_putchar`
 
-Escribe un único carácter en la salida estándar usando `write`.
+*Escribe un único carácter en la salida estándar usando `write`.*
 
 ```c
 int ft_putchar(char c);
@@ -52,9 +94,9 @@ int ft_putchar(char c);
 
 ---
 
-### `ft_putstr`
+### 🔠 `ft_putstr`
 
-Escribe una cadena en la salida estándar carácter por carácter. Imprime `(null)` si el puntero es `NULL`.
+*Escribe una cadena en la salida estándar carácter por carácter. Imprime `(null)` si el puntero es `NULL`.*
 
 ```c
 int ft_putstr(const char *str);
@@ -67,9 +109,9 @@ int ft_putstr(const char *str);
 
 ---
 
-### `ft_putnbr`
+### 🔢 `ft_putnbr`
 
-Imprime un entero con signo de forma recursiva.
+*Imprime un entero con signo de forma recursiva.*
 
 ```c
 int ft_putnbr(int n);
@@ -82,9 +124,9 @@ int ft_putnbr(int n);
 
 ---
 
-### `ft_putunsigned`
+### ➕ `ft_putunsigned`
 
-Imprime un entero sin signo de forma recursiva.
+*Imprime un entero sin signo de forma recursiva.*
 
 ```c
 int ft_putunsigned(unsigned int n);
@@ -97,10 +139,9 @@ int ft_putunsigned(unsigned int n);
 
 ---
 
-### `ft_puthexa`
+### 🧮 `ft_puthexa`
 
-Imprime un número en hexadecimal.
-Imprime `(nil)` para punteros nulos.
+*Imprime un número en hexadecimal. Imprime `(nil)` para punteros nulos.*
 
 ```c
 int ft_puthexa(unsigned long n, char type);
@@ -113,7 +154,7 @@ int ft_puthexa(unsigned long n, char type);
 
 ---
 
-## Compilación
+## 💻 Compilación
 
 El proyecto genera una biblioteca estática `libftprintf.a`.
 
@@ -131,28 +172,45 @@ make fclean
 make re
 ```
 
-## Uso en Tu Proyecto
+> 💡 Las tres flags `-Wall -Wextra -Werror` son obligatorias en 42: cualquier warning se convierte en error de compilación.
+
+---
+
+## 🚀 Uso en Tu Proyecto
 
 1. Compila la biblioteca:
+
    ```bash
    make
    ```
 
 2. Incluye la cabecera y enlaza la biblioteca al compilar tu programa:
+
    ```bash
    cc -Wall -Wextra -Werror tu_archivo.c libftprintf.a -o tu_programa
    ```
 
 3. Incluye la cabecera en tu archivo fuente:
+
    ```c
    #include "includes.h"
    ```
 
 4. Llama a `ft_printf` igual que al `printf` estándar:
+
    ```c
    ft_printf("¡Hola, %s! Tienes %d años.\n", "mundo", 42);
    ```
 
 ---
 
+<div align="center">
+
+### ✨ Nota
+
 *Projeto desenvolvido por [gabde-so](https://profile-v3.intra.42.fr/users/gabde-so) na [42 Barcelona](https://www.42barcelona.com/)*
+
+
+![42](https://img.shields.io/badge/42-ft__printf-000000?style=for-the-badge&logo=42&logoColor=white)
+
+</div>
